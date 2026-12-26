@@ -1,0 +1,3 @@
+customer_group,total_customers,customers_with_day_orders,total_daytime_orders,total_daytime_gmv,avg_daytime_orders_per_customer,avg_daytime_gmv_per_customer,night_customers,repeat_night_customers,night_repeat_rate_pct
+Night Customers,8968,7740,30842,17725652.68,3.4391168599464765,1976.5446788581623,8968,7687,85.72
+Non-Night Customers,28612,28612,113541,65337998.5,3.9683000139801483,2283.5872535998883,0,0,0
