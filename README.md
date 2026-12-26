@@ -7,7 +7,7 @@ Zippto is a 10-minute grocery delivery platform operating late-night services be
 
 This project investigates whether late-night orders contribute to business profitability or create financial losses.
 
-The analysis evaluates order performance, unit economics, customer purchasing behaviour and a free-delivery A/B experiment to provide data-driven recommendations.
+The analysis evaluates order performance, unit economics, customer purchasing behaviour, and a free-delivery A/B experiment to provide data-driven business recommendations.
 
 ## 🎯 Business Objectives
 
@@ -69,20 +69,24 @@ These are estimates based on the observed trend, not guaranteed demand.
 
 ## 📈 Interactive Dashboard
 
-The Streamlit dashboard provides:
+Explore the deployed dashboard to interact with Zippto's business performance data.
 
-- Business performance KPIs.
-- Day vs Night comparisons.
-- City-level profitability analysis.
-- Hourly and weekly order trends.
-- Delivery performance analysis.
-- Repeat customer insights.
-- Free-delivery experiment results.
-- Daytime behaviour of night customers.
+### 🚀 [Open Live Streamlit Dashboard](https://zippto-night-owl-data-insights-2026.streamlit.app/)
+
+The interactive dashboard includes:
+
+- Executive business performance KPIs.
+- Day vs Night performance comparisons.
+- City-level performance analysis.
+- Hourly order analysis.
+- Delivery performance.
+- Free-delivery A/B experiment analysis.
+- Weekly order and GMV trends.
+- Customer behaviour insights.
 - Four-week night-demand forecast.
-- Order-level data exploration.
+- Six sidebar filters for exploring the available aggregated data.
 
-**Live Dashboard:** Add your deployed Streamlit link here.
+The public dashboard uses aggregated datasets to protect customer and order-level information.
 
 ## 📁 Project Structure
 
@@ -90,8 +94,8 @@ The Streamlit dashboard provides:
 Zippto-Night-Owl/
 │
 ├── data/
-│   ├── raw/
-│   └── processed/
+│   ├── raw/                       # Private raw datasets
+│   └── processed/                 # Private processed datasets
 │
 ├── notebooks/
 │   ├── 02_Data_Quality_Audit.ipynb
@@ -100,11 +104,19 @@ Zippto-Night-Owl/
 ├── scripts/
 │   ├── clean_data.py
 │   ├── m1_final_validation.py
-│   └── m2_hour_band_analysis.py
+│   ├── m2_hour_band_analysis.py
+│   └── create_public_dashboard_data.py
 │
 ├── dashboard/
 │   ├── app.py
-│   └── requirements.txt
+│   ├── app_backup.py
+│   ├── requirements.txt
+│   └── public_data/
+│       ├── public_orders_aggregate.csv
+│       ├── public_hourly_aggregate.csv
+│       ├── public_experiment_summary.csv
+│       ├── public_customer_insights.csv
+│       └── public_experiment_group_sizes.csv
 │
 ├── docs/
 │   ├── DATA_QUALITY_REPORT.md
@@ -123,12 +135,14 @@ Zippto-Night-Owl/
 └── PROJECT_PROGRESS.md
 ```
 
+**Data Privacy:** Raw and processed order-level datasets are kept private and are not included in the public dashboard deployment. Only aggregated public datasets are used by the deployed Streamlit application.
+
 ## 🚀 Run the Dashboard Locally
 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Divyanattarayan/Zippto-Night-Owl.git
 ```
 
 ### 2. Navigate to the project folder
@@ -151,31 +165,4 @@ python -m streamlit run dashboard/app.py
 
 The dashboard will open in your browser.
 
-**Note:** The dashboard requires the processed CSV files in `data/processed/` and the forecast CSV in `outputs/`.
-
-## 📑 Project Reports
-
-Detailed project documentation is available in the `docs/` folder:
-
-- Data Quality Report
-- Unit Economics Analysis
-- Business Questions & Answers
-- Experiment Analysis
-- CFO Decision Memo
-- AI Judgment Report
-
-## 💡 Business Recommendation
-
-Late-night operations currently generate negative fully loaded contribution margin.
-
-Although free delivery increases order frequency, it reduces contribution margin per assigned user.
-
-Zippto should avoid a blanket free-delivery rollout and instead focus on targeted promotions, city-level operational improvements and continuous demand monitoring.
-
-## ⚠️ Disclaimer
-
-This project was developed as part of a Data Analyst (Gen AI) assignment. AI tools were used as development and analytical assistants, with calculations, business assumptions and outputs reviewed during the project.
-
----
-**Project:** Zippto Night Owl Analytics  
-**Focus:** Data Analytics | Business Intelligence | Experimentation | Forecasting
+**Note:** The public dashboard requires the aggregated CSV files inside `dashboard/public_data/` and the forecast CSV inside `outputs/`. The public GitHub repository includes the aggregated dashboard datasets, not the private raw or processed datasets
